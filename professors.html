@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professors - Professorial Assessment System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Professor Management</h2>
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="btn btn-outline">Dashboard</a>
+                <button onclick="logout()" class="btn btn-outline">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1>Professor Management</h1>
+            <button onclick="openProfessorModal()" class="btn btn-primary">Add New Professor</button>
+        </div>
+
+        <div class="professors-container">
+            <div class="professors-filters">
+                <input type="text" id="searchProfessors" placeholder="Search professors..." onkeyup="searchProfessors()">
+                <select id="departmentFilter" onchange="filterProfessors()">
+                    <option value="">All Departments</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Biology">Biology</option>
+                    <option value="English">English</option>
+                    <option value="History">History</option>
+                </select>
+            </div>
+
+            <div id="professorsList" class="professors-grid"></div>
+        </div>
+    </div>
+
+    <!-- Professor Modal -->
+    <div id="professorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="professorModalTitle">Add Professor</h2>
+                <span class="close" onclick="closeProfessorModal()">&times;</span>
+            </div>
+            <form id="professorForm" class="modal-form">
+                <input type="hidden" id="professorId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department" required>
+                            <option value="">Select Department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Biology">Biology</option>
+                            <option value="English">English</option>
+                            <option value="History">History</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="position">Position</label>
+                        <select id="position" required>
+                            <option value="">Select Position</option>
+                            <option value="Assistant Professor">Assistant Professor</option>
+                            <option value="Associate Professor">Associate Professor</option>
+                            <option value="Full Professor">Full Professor</option>
+                            <option value="Lecturer">Lecturer</option>
+                            <option value="Adjunct Professor">Adjunct Professor</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="hireDate">Hire Date</label>
+                    <input type="date" id="hireDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="specialization">Specialization</label>
+                    <textarea id="specialization" rows="2" placeholder="Areas of expertise..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeProfessorModal()" class="btn btn-outline">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Professor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="auth.js"></script>
+    <script src="professors.js"></script>
+</body>
+</html>

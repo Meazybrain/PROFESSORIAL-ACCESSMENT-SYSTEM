@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Criteria - Professorial Assessment System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Assessment Criteria</h2>
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="btn btn-outline">Dashboard</a>
+                <button onclick="logout()" class="btn btn-outline">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1>Assessment Criteria Management</h1>
+            <button onclick="openCriteriaModal()" class="btn btn-primary">Add New Criteria</button>
+        </div>
+
+        <div class="criteria-container">
+            <div class="criteria-filters">
+                <select id="categoryFilter" onchange="filterCriteria()">
+                    <option value="">All Categories</option>
+                    <option value="Teaching">Teaching</option>
+                    <option value="Research">Research</option>
+                    <option value="Service">Service</option>
+                    <option value="Professional Development">Professional Development</option>
+                </select>
+            </div>
+
+            <div id="criteriaList" class="criteria-list"></div>
+        </div>
+    </div>
+
+    <!-- Criteria Modal -->
+    <div id="criteriaModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Assessment Criteria</h2>
+                <span class="close" onclick="closeCriteriaModal()">&times;</span>
+            </div>
+            <form id="criteriaForm" class="modal-form">
+                <input type="hidden" id="criteriaId">
+                <div class="form-group">
+                    <label for="criteriaName">Criteria Name</label>
+                    <input type="text" id="criteriaName" required>
+                </div>
+                <div class="form-group">
+                    <label for="criteriaDescription">Description</label>
+                    <textarea id="criteriaDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="criteriaCategory">Category</label>
+                    <select id="criteriaCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Teaching">Teaching</option>
+                        <option value="Research">Research</option>
+                        <option value="Service">Service</option>
+                        <option value="Professional Development">Professional Development</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="criteriaWeight">Weight (%)</label>
+                    <input type="number" id="criteriaWeight" min="1" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label for="criteriaScale">Evaluation Scale</label>
+                    <select id="criteriaScale" required>
+                        <option value="">Select Scale</option>
+                        <option value="1-5">1-5 Scale</option>
+                        <option value="1-10">1-10 Scale</option>
+                        <option value="percentage">Percentage (0-100)</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeCriteriaModal()" class="btn btn-outline">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Criteria</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="auth.js"></script>
+    <script src="criteria.js"></script>
+</body>
+</html>
